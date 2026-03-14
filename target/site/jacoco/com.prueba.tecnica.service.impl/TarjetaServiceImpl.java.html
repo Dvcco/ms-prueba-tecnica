@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TarjetaServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-prueba-tecnica</a> &gt; <a href="index.source.html" class="el_package">com.prueba.tecnica.service.impl</a> &gt; <span class="el_source">TarjetaServiceImpl.java</span></div><h1>TarjetaServiceImpl.java</h1><pre class="source lang-java linenums">package com.prueba.tecnica.service.impl;
+
+import com.prueba.tecnica.dto.request.*;
+import com.prueba.tecnica.dto.response.*;
+import com.prueba.tecnica.entity.Tarjeta;
+import java.util.List;
+import com.prueba.tecnica.exception.ApiException;
+import com.prueba.tecnica.repository.TarjetaRepository;
+import com.prueba.tecnica.service.TarjetaService;
+import com.prueba.tecnica.util.Constantes;
+import com.prueba.tecnica.util.CardUtil;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Service
+<span class="fc" id="L21">@RequiredArgsConstructor</span>
+public class TarjetaServiceImpl implements TarjetaService {
+
+    private final TarjetaRepository tarjetaRepository;
+
+    @Override
+    @Transactional
+    public CrearTarjetaResponse crearTarjeta(CrearTarjetaRequest request) {
+<span class="fc" id="L29">        String identificador = CardUtil.generateHash(request.getPan(), LocalDate.now());</span>
+<span class="fc" id="L30">        int numeroValidacion = CardUtil.generateValidationNumber();</span>
+
+<span class="fc" id="L32">        Tarjeta tarjeta = Tarjeta.builder()</span>
+<span class="fc" id="L33">                .id(identificador)</span>
+<span class="fc" id="L34">                .pan(request.getPan())</span>
+<span class="fc" id="L35">                .titular(request.getTitular())</span>
+<span class="fc" id="L36">                .cedula(request.getCedula())</span>
+<span class="fc" id="L37">                .tipo(request.getTipo())</span>
+<span class="fc" id="L38">                .telefono(request.getTelefono())</span>
+<span class="fc" id="L39">                .estado(Constantes.ESTADO_TARJETA_CREADA)</span>
+<span class="fc" id="L40">                .numeroValidacion(numeroValidacion)</span>
+<span class="fc" id="L41">                .fechaCreacion(LocalDateTime.now())</span>
+<span class="fc" id="L42">                .build();</span>
+
+<span class="fc" id="L44">        tarjetaRepository.save(tarjeta);</span>
+
+<span class="fc" id="L46">        return CrearTarjetaResponse.builder()</span>
+<span class="fc" id="L47">                .codigoRespuesta(Constantes.COD_EXITO)</span>
+<span class="fc" id="L48">                .mensaje(Constantes.MSG_EXITO)</span>
+<span class="fc" id="L49">                .numeroValidacion(numeroValidacion)</span>
+<span class="fc" id="L50">                .panEnmascarado(CardUtil.maskPan(request.getPan()))</span>
+<span class="fc" id="L51">                .identificador(identificador)</span>
+<span class="fc" id="L52">                .build();</span>
+    }
+
+    @Override
+    @Transactional
+    public EnrolarTarjetaResponse enrolarTarjeta(EnrolarTarjetaRequest request) {
+<span class="fc" id="L58">        Tarjeta tarjeta = tarjetaRepository.findById(request.getIdentificador())</span>
+<span class="fc" id="L59">                .orElseThrow(() -&gt; new ApiException(Constantes.COD_ERROR, Constantes.MSG_TARJETA_NO_EXISTE, HttpStatus.NOT_FOUND));</span>
+
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (!tarjeta.getNumeroValidacion().equals(request.getNumeroValidacion())) {</span>
+<span class="fc" id="L62">            throw new ApiException(Constantes.COD_INVALIDO, Constantes.MSG_VALIDACION_INVALIDA, HttpStatus.BAD_REQUEST);</span>
+        }
+
+<span class="fc" id="L65">        tarjeta.setEstado(Constantes.ESTADO_TARJETA_ENROLADA);</span>
+<span class="fc" id="L66">        tarjetaRepository.save(tarjeta);</span>
+
+<span class="fc" id="L68">        return EnrolarTarjetaResponse.builder()</span>
+<span class="fc" id="L69">                .codigoRespuesta(Constantes.COD_EXITO)</span>
+<span class="fc" id="L70">                .mensaje(Constantes.MSG_EXITO)</span>
+<span class="fc" id="L71">                .panEnmascarado(CardUtil.maskPan(tarjeta.getPan()))</span>
+<span class="fc" id="L72">                .build();</span>
+    }
+
+    @Override
+    @Transactional()
+    public ConsultarTarjetaResponse consultarTarjeta(String identificador) {
+<span class="fc" id="L78">        Tarjeta tarjeta = tarjetaRepository.findById(identificador)</span>
+<span class="fc" id="L79">                .orElseThrow(() -&gt; new ApiException(Constantes.COD_ERROR, Constantes.MSG_TARJETA_NO_EXISTE, HttpStatus.NOT_FOUND));</span>
+
+<span class="fc" id="L81">        return ConsultarTarjetaResponse.builder()</span>
+<span class="fc" id="L82">                .panEnmascarado(CardUtil.maskPan(tarjeta.getPan()))</span>
+<span class="fc" id="L83">                .titular(tarjeta.getTitular())</span>
+<span class="fc" id="L84">                .cedula(tarjeta.getCedula())</span>
+<span class="fc" id="L85">                .telefono(tarjeta.getTelefono())</span>
+<span class="fc" id="L86">                .estado(tarjeta.getEstado())</span>
+<span class="fc" id="L87">                .build();</span>
+    }
+
+    @Override
+    @Transactional
+    public EliminarTarjetaResponse eliminarTarjeta(EliminarTarjetaRequest request) {
+<span class="fc" id="L93">        Tarjeta tarjeta = tarjetaRepository.findById(request.getIdentificador())</span>
+<span class="fc" id="L94">                .orElseThrow(() -&gt; new ApiException(Constantes.COD_ERROR, Constantes.MSG_TARJETA_NO_ELIMINADA, HttpStatus.NOT_FOUND));</span>
+
+<span class="fc" id="L96">        tarjeta.setEstado(Constantes.ESTADO_TARJETA_INACTIVA);</span>
+<span class="fc" id="L97">        tarjetaRepository.save(tarjeta);</span>
+
+<span class="fc" id="L99">        return EliminarTarjetaResponse.builder()</span>
+<span class="fc" id="L100">                .codigoRespuesta(Constantes.COD_EXITO)</span>
+<span class="fc" id="L101">                .mensaje(Constantes.MSG_TARJETA_ELIMINADA)</span>
+<span class="fc" id="L102">                .build();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;ListarTarjetasResponse&gt; listarTarjetas() {
+<span class="fc" id="L108">        return tarjetaRepository.findAll().stream()</span>
+<span class="fc" id="L109">                .map(t -&gt; ListarTarjetasResponse.builder()</span>
+<span class="fc" id="L110">                        .identificador(t.getId())</span>
+<span class="fc" id="L111">                        .panEnmascarado(CardUtil.maskPan(t.getPan()))</span>
+<span class="fc" id="L112">                        .titular(t.getTitular())</span>
+<span class="fc" id="L113">                        .cedula(t.getCedula())</span>
+<span class="fc" id="L114">                        .telefono(t.getTelefono())</span>
+<span class="fc" id="L115">                        .tipo(t.getTipo())</span>
+<span class="fc" id="L116">                        .estado(t.getEstado())</span>
+<span class="fc" id="L117">                        .build())</span>
+<span class="fc" id="L118">                .toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

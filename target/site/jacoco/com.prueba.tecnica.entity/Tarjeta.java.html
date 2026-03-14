@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tarjeta.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-prueba-tecnica</a> &gt; <a href="index.source.html" class="el_package">com.prueba.tecnica.entity</a> &gt; <span class="el_source">Tarjeta.java</span></div><h1>Tarjeta.java</h1><pre class="source lang-java linenums">package com.prueba.tecnica.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = &quot;TARJETA&quot;, schema = &quot;PRUEBA&quot;)
+<span class="pc" id="L10">@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder</span>
+public class Tarjeta {
+
+    @Id
+    @Column(name = &quot;ID&quot;, length = 64)
+<span class="fc" id="L15">    private String id;</span>
+
+    @Column(name = &quot;PAN&quot;, length = 19, nullable = false)
+<span class="fc" id="L18">    private String pan;</span>
+
+    @Column(name = &quot;TITULAR&quot;, length = 100, nullable = false)
+<span class="fc" id="L21">    private String titular;</span>
+
+    @Column(name = &quot;CEDULA&quot;, length = 15, nullable = false)
+<span class="fc" id="L24">    private String cedula;</span>
+
+    @Column(name = &quot;TIPO&quot;, length = 10, nullable = false)
+<span class="fc" id="L27">    private String tipo;</span>
+
+    @Column(name = &quot;TELEFONO&quot;, length = 10, nullable = false)
+<span class="fc" id="L30">    private String telefono;</span>
+
+    @Column(name = &quot;ESTADO&quot;, length = 10, nullable = false)
+<span class="fc" id="L33">    private String estado;</span>
+
+    @Column(name = &quot;NUMERO_VALIDACION&quot;, nullable = false)
+<span class="fc" id="L36">    private Integer numeroValidacion;</span>
+
+    @Column(name = &quot;FECHA_CREACION&quot;, nullable = false)
+<span class="nc" id="L39">    private LocalDateTime fechaCreacion;</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,6 @@
+com\prueba\tecnica\controller\TransaccionControllerTest.class
+com\prueba\tecnica\MsPruebaTecnicaApplicationTests.class
+com\prueba\tecnica\service\TarjetaServiceImplTest.class
+com\prueba\tecnica\service\TransaccionServiceImplTest.class
+com\prueba\tecnica\controller\TarjetaControllerTest.class
+com\prueba\tecnica\util\CardUtilTest.class

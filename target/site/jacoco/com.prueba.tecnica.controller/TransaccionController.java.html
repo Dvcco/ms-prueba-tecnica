@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransaccionController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-prueba-tecnica</a> &gt; <a href="index.source.html" class="el_package">com.prueba.tecnica.controller</a> &gt; <span class="el_source">TransaccionController.java</span></div><h1>TransaccionController.java</h1><pre class="source lang-java linenums">package com.prueba.tecnica.controller;
+
+import com.prueba.tecnica.dto.request.*;
+import com.prueba.tecnica.dto.response.*;
+import com.prueba.tecnica.entity.Transaccion;
+import com.prueba.tecnica.service.TransaccionService;
+import java.util.List;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(&quot;/api/transacciones&quot;)
+<span class="fc" id="L15">@RequiredArgsConstructor</span>
+@CrossOrigin(&quot;*&quot;)
+public class TransaccionController {
+
+    private final TransaccionService transaccionService;
+
+    @PostMapping(&quot;/crearTransaccion&quot;)
+    public ResponseEntity&lt;CrearTransaccionResponse&gt; crearTransaccion(@Valid @RequestBody CrearTransaccionRequest request) {
+<span class="fc" id="L23">        return ResponseEntity.ok(transaccionService.crearTransaccion(request));</span>
+    }
+
+    @PutMapping(&quot;/anularTransaccion&quot;)
+    public ResponseEntity&lt;AnularTransaccionResponse&gt; anularTransaccion(@Valid @RequestBody AnularTransaccionRequest request) {
+<span class="fc" id="L28">        return ResponseEntity.ok(transaccionService.anularTransaccion(request));</span>
+    }
+
+    @GetMapping(&quot;/listarTransacciones&quot;)
+    public ResponseEntity&lt;List&lt;Transaccion&gt;&gt; listarTransacciones() {
+<span class="fc" id="L33">        return ResponseEntity.ok(transaccionService.listarTransacciones());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
